@@ -125,6 +125,7 @@
 * [blankLinesAfterGuardStatements](#blankLinesAfterGuardStatements)
 * [blockComments](#blockComments)
 * [emptyExtensions](#emptyExtensions)
+* [flattenNestedStacks](#flattenNestedStacks)
 * [ifExpressions](#ifExpressions)
 * [isEmpty](#isEmpty)
 * [markTypes](#markTypes)
@@ -1180,6 +1181,29 @@ Option | Description
   // --filemacro #fileID
 - func foo(file: StaticString = #file) { ... }
 + func foo(file: StaticString = #fileID) { ... }
+```
+
+</details>
+<br/>
+
+## flattenNestedStacks
+
+Merge a nested SwiftUI stack into its parent stack of the same kind when both use
+the same alignment and explicit spacing, and the inner stack has no modifiers.
+
+<details>
+<summary>Examples</summary>
+
+```diff
+  VStack(spacing: 8) {
+-     VStack(spacing: 8) {
+-         Title()
+-         Subtitle()
+-     }
++     Title()
++     Subtitle()
+      Body()
+  }
 ```
 
 </details>
