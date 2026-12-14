@@ -124,6 +124,7 @@
 * [blankLineAfterSwitchCase](#blankLineAfterSwitchCase)
 * [blankLinesAfterGuardStatements](#blankLinesAfterGuardStatements)
 * [blockComments](#blockComments)
+* [conditionalModifier](#conditionalModifier)
 * [emptyExtensions](#emptyExtensions)
 * [ifExpressions](#ifExpressions)
 * [isEmpty](#isEmpty)
@@ -699,6 +700,50 @@ Option | Description
 -     foo.bar = "quux"
 +     "quux"
   }
+```
+
+</details>
+<br/>
+
+## conditionalModifier
+
+Fold an `if` / `else` that builds the same SwiftUI view in both branches into a single view with a ternary modifier argument, which keeps the view's identity stable.
+
+<details>
+<summary>Examples</summary>
+
+```diff
+- if isSelected {
+-     Text(title)
+-         .foregroundStyle(Color.accentColor)
+- } else {
+-     Text(title)
+-         .foregroundStyle(Color.secondary)
+- }
++ Text(title)
++     .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+```
+
+When one branch adds a modifier that has an identity value, the modifier is applied in both:
+
+```diff
+- if isCompact {
+-     Image(systemName: "star")
+-         .padding(8)
+- } else {
+-     Image(systemName: "star")
+- }
++ Image(systemName: "star")
++     .padding(isCompact ? 8 : 0)
+```
+
+```diff
+- if isHighlighted {
+-     Text(title).bold()
+- } else {
+-     Text(title)
+- }
++ Text(title).bold(isHighlighted)
 ```
 
 </details>
