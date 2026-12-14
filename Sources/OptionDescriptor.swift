@@ -858,16 +858,23 @@ struct _Descriptors {
     let importGrouping = OptionDescriptor(
         argumentName: "import-grouping",
         displayName: "Import Grouping",
-        help: "Comma-delimited list of import sorting/grouping options: \"alpha\", \"access-control\", \"length\", \"testable-first\", \"testable-last\". Defaults to \"access-control,alpha\"",
+        help: "Comma-delimited list of import sorting/grouping options: \"alpha\", \"access-control\", \"length\", \"testable-first\", \"testable-last\", \"attributes-last\". Defaults to \"access-control,alpha\"",
         keyPath: \FormatOptions.importGrouping,
         type: .text,
         fromArgument: { arg in
-            Set(parseCommaDelimitedList(arg).compactMap { ImportGrouping(rawValue: $0) })
+            parseCommaDelimitedList(arg).compactMap { ImportGrouping(rawValue: $0) }
         },
         toArgument: { options in
-            let order = ImportGrouping.allCases
-            return order.filter { options.contains($0) }.map(\.rawValue).joined(separator: ",")
+            options.map(\.rawValue).joined(separator: ",")
         }
+    )
+    let hoistImports = OptionDescriptor(
+        argumentName: "hoist-imports",
+        displayName: "Hoist Imports",
+        help: "Hoist file-scope imports to top of file",
+        keyPath: \.hoistImports,
+        trueValues: ["hoist"],
+        falseValues: ["preserve"]
     )
     let trailingClosures = OptionDescriptor(
         argumentName: "trailing-closures",
@@ -1197,6 +1204,12 @@ struct _Descriptors {
         help: "List of patterns to sort alphabetically without `:sort` mark",
         keyPath: \.alphabeticallySortedDeclarationPatterns
     )
+    let locale = OptionDescriptor(
+        argumentName: "locale",
+        displayName: "Sorting Locale",
+        help: "Locale for sorting: \"en_US\" (default), \"system\", or any valid locale identifier",
+        keyPath: \.locale
+    )
     let funcAttributes = OptionDescriptor(
         argumentName: "func-attributes",
         displayName: "Function Attributes",
@@ -1507,6 +1520,13 @@ struct _Descriptors {
         keyPath: \.guardLikeIfStatements,
         trueValues: ["convert"],
         falseValues: ["preserve"]
+    )
+
+    let booleanGuardsInTests = OptionDescriptor(
+        argumentName: "boolean-guards-in-tests",
+        displayName: "Boolean Guards In Tests",
+        help: "Boolean guards: \"preserve-xctest\" (default), \"preserve\" or \"convert\"",
+        keyPath: \.booleanGuardsInTests
     )
 
     let redundantOptionalBinding = OptionDescriptor(

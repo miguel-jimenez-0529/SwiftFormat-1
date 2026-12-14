@@ -228,6 +228,19 @@ final class OptionDescriptorTests: XCTestCase {
         validateFromOptionalArguments(descriptor, keyPath: \FormatOptions.fileHeader, expectations: fromArgumentExpectations, testCaseVariation: false)
     }
 
+    func testLocale() {
+        let descriptor = Descriptors.locale
+        let expectations: [OptionArgumentMapping<FormatLocale>] = [
+            (optionValue: .identifier("en_US"), argumentValue: "en_US"),
+            (optionValue: .identifier("cs_CZ"), argumentValue: "cs_CZ"),
+            (optionValue: .system, argumentValue: "system"),
+        ]
+
+        validateFromOptions(descriptor, keyPath: \FormatOptions.locale, expectations: expectations)
+        validateFromArguments(descriptor, keyPath: \FormatOptions.locale, expectations: expectations)
+        validateDescriptorThrowsOptionsError(descriptor)
+    }
+
     func testNoSpaceOperators() {
         let descriptor = Descriptors.noSpaceOperators
         let validations: [FreeTextValidationExpectation] = [
@@ -398,5 +411,18 @@ final class OptionDescriptorTests: XCTestCase {
         var options: FormatOptions = .default
         XCTAssertNoThrow(try Descriptors.importGrouping.toOptions("testable-top", &options))
         XCTAssertEqual(options.importGrouping, [.testableFirst])
+    }
+
+    func testImportGroupingAcceptsAttributesLast() {
+        var options: FormatOptions = .default
+        XCTAssertNoThrow(try Descriptors.importGrouping.toOptions("attributes-last", &options))
+        XCTAssertEqual(options.importGrouping, [.attributesLast])
+    }
+
+    func testImportGroupingPreservesOptionOrder() {
+        var options: FormatOptions = .default
+        XCTAssertNoThrow(try Descriptors.importGrouping.toOptions("attributes-last,alpha,testable-last", &options))
+        XCTAssertEqual(options.importGrouping, [.attributesLast, .alpha, .testableLast])
+        XCTAssertEqual(Descriptors.importGrouping.fromOptions(options), "attributes-last,alpha,testable-last")
     }
 }

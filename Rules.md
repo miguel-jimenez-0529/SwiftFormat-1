@@ -27,6 +27,7 @@
 * [enumNamespaces](#enumNamespaces)
 * [environmentEntry](#environmentEntry)
 * [extensionAccessControl](#extensionAccessControl)
+* [extensionAttributes](#extensionAttributes)
 * [fileHeader](#fileHeader)
 * [fileMacro](#fileMacro)
 * [genericExtensions](#genericExtensions)
@@ -138,9 +139,10 @@
 * [preferFlatMap](#preferFlatMap)
 * [preferLazyMap](#preferLazyMap)
 * [preferMinOverSorted](#preferMinOverSorted)
+* [preferStructSwiftTestingSuites](#preferStructSwiftTestingSuites)
 * [preferSwiftStringAPI](#preferSwiftStringAPI)
 * [preferSwiftTesting](#preferSwiftTesting)
-* [privateStateVariables](#privateStateVariables)
+* [privateSwiftUIDynamicProperties](#privateSwiftUIDynamicProperties)
 * [propertyTypes](#propertyTypes)
 * [redundantExtendedLifetime](#redundantExtendedLifetime)
 * [redundantSendable](#redundantSendable)
@@ -159,6 +161,7 @@
 
 # Deprecated Rules (do not use)
 
+* [privateStateVariables](#privateStateVariables)
 * [redundantProperty](#redundantProperty)
 * [sortedImports](#sortedImports)
 * [sortedSwitchCases](#sortedSwitchCases)
@@ -1030,6 +1033,33 @@ Option | Description
 </details>
 <br/>
 
+## extensionAttributes
+
+Hoist common member attributes onto the extension.
+
+Option | Description
+--- | ---
+`--type-attributes` | Placement for type @attributes: "prev-line", "same-line" or "preserve" (default)
+
+<details>
+<summary>Examples</summary>
+
+```diff
+- extension Foo {
+-     @MainActor func bar() {}
+-     @MainActor func baz() {}
+- }
+
++ @MainActor
++ extension Foo {
++     func bar() {}
++     func baz() {}
++ }
+```
+
+</details>
+<br/>
+
 ## fileHeader
 
 Use specified source file header template for all files.
@@ -1545,7 +1575,7 @@ Option | Description
 ```
 
 **NOTE:** If the `--modifier-order` option isn't set, the default order will be:
-`override`, `private`, `fileprivate`, `internal`, `package`, `public`, `open`, `private(set)`, `fileprivate(set)`, `internal(set)`, `package(set)`, `public(set)`, `open(set)`, `final`, `dynamic`, `optional`, `required`, `convenience`, `indirect`, `isolated`, `nonisolated`, `nonisolated(unsafe)`, `lazy`, `weak`, `unowned`, `unowned(safe)`, `unowned(unsafe)`, `static`, `class`, `borrowing`, `consuming`, `mutating`, `nonmutating`, `prefix`, `infix`, `postfix`, `async`
+`override`, `private`, `fileprivate`, `internal`, `package`, `public`, `open`, `private(set)`, `fileprivate(set)`, `internal(set)`, `package(set)`, `public(set)`, `open(set)`, `final`, `dynamic`, `optional`, `required`, `indirect`, `isolated`, `nonisolated`, `nonisolated(unsafe)`, `lazy`, `weak`, `unowned`, `unowned(safe)`, `unowned(unsafe)`, `static`, `class`, `borrowing`, `consuming`, `mutating`, `nonmutating`, `prefix`, `infix`, `postfix`, `async`, `convenience`
 
 </details>
 <br/>
@@ -1668,6 +1698,7 @@ Convert guard statements and trailing if statements in unit tests to
 Option | Description
 --- | ---
 `--guard-like-if-statements` | Convert guard-like trailing if statements in tests: "convert" or "preserve" (default)
+`--boolean-guards-in-tests` | Boolean guards: "preserve-xctest" (default), "preserve" or "convert"
 
 <details>
 <summary>Examples</summary>
@@ -2136,6 +2167,25 @@ Prefer `min()` over `sorted().first`.
 </details>
 <br/>
 
+## preferStructSwiftTestingSuites
+
+Use structs for Swift Testing suites where possible.
+
+<details>
+<summary>Examples</summary>
+
+```diff
+  import Testing
+
+- final class FeatureTests {
++ struct FeatureTests {
+      @Test func featureWorks() {}
+  }
+```
+
+</details>
+<br/>
+
 ## preferSwiftStringAPI
 
 Replace Objective-C bridged String methods with Swift equivalents.
@@ -2229,19 +2279,30 @@ Option | Description
 
 ## privateStateVariables
 
-Adds `private` access control to @State properties without existing access control modifiers.
+Adds `private` access control to SwiftUI state properties without existing access control modifiers.
+
+*Note: privateStateVariables rule is deprecated. Renamed to `privateSwiftUIDynamicProperties`.*
+
+## privateSwiftUIDynamicProperties
+
+Adds `private` access control to SwiftUI dynamic properties without existing access control modifiers.
 
 <details>
 <summary>Examples</summary>
 
 ```diff
-- @State var anInt: Int
-+ @State private var anInt: Int
+- @State var isEnabled = true
++ @State private var isEnabled = true
 ```
 
 ```diff
-- @StateObject var myInstance: MyObject
-+ @StateObject private var myInstance: MyObject
+- @AppStorage("isEnabled") var isEnabled = true
++ @AppStorage("isEnabled") private var isEnabled = true
+```
+
+```diff
+- @Environment(\.colorScheme) var colorScheme
++ @Environment(\.colorScheme) private var colorScheme
 ```
 
 </details>
@@ -2483,7 +2544,7 @@ a hand-written Equatable conformance:
 
 ## redundantExtendedLifetime
 
-Remove redundant withExtendedLifetime calls in tests.
+Remove redundant `withExtendedLifetime` calls and `_ = value` statements in tests.
 
 <details>
 <summary>Examples</summary>
@@ -2498,6 +2559,7 @@ Remove redundant withExtendedLifetime calls in tests.
           observer.start()
           #expect(observer.isRunning)
 -         withExtendedLifetime(observer) {}
+-         _ = observer
       }
   }
 ```
@@ -3409,7 +3471,8 @@ Sort and group import statements.
 
 Option | Description
 --- | ---
-`--import-grouping` | Comma-delimited list of import sorting/grouping options: "alpha", "access-control", "length", "testable-first", "testable-last". Defaults to "access-control,alpha"
+`--import-grouping` | Comma-delimited list of import sorting/grouping options: "alpha", "access-control", "length", "testable-first", "testable-last", "attributes-last". Defaults to "access-control,alpha"
+`--hoist-imports` | Hoist file-scope imports to top of file
 
 <details>
 <summary>Examples</summary>
@@ -3434,6 +3497,10 @@ Option | Description
 ## sortSwitchCases
 
 Sort switch cases alphabetically.
+
+Option | Description
+--- | ---
+`--locale` | Locale for sorting: "en_US" (default), "system", or any valid locale identifier
 
 <details>
 <summary>Examples</summary>
