@@ -401,4 +401,28 @@ final class ConditionalModifierTests: XCTestCase {
         """
         testFormatting(for: input, rule: .conditionalModifier)
     }
+
+    func testDoesNotFoldBranchesWithTransitionsOrMatchedGeometry() {
+        let input = """
+        import SwiftUI
+
+        var body: some View {
+            if isExpanded {
+                Circle()
+                    .matchedGeometryEffect(id: "shape", in: namespace)
+                    .frame(width: 200)
+            } else {
+                Circle()
+                    .matchedGeometryEffect(id: "shape", in: namespace)
+                    .frame(width: 50)
+            }
+            if isVisible {
+                Text(title).transition(.opacity).padding(8)
+            } else {
+                Text(title).transition(.opacity)
+            }
+        }
+        """
+        testFormatting(for: input, rule: .conditionalModifier)
+    }
 }

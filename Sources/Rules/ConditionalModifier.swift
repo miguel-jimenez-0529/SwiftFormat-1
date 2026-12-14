@@ -115,7 +115,11 @@ extension Formatter {
               last(.nonSpaceOrCommentOrLinebreak, before: ifIndex) != .keyword("else"),
               let elseIndex = index(of: .nonSpaceOrCommentOrLinebreak, after: branches[0].endOfBranch),
               next(.nonSpaceOrCommentOrLinebreak, after: elseIndex) == .startOfScope("{"),
-              !tokens[ifIndex ... branches[1].endOfBranch].contains(where: \.isComment),
+              !tokens[ifIndex ... branches[1].endOfBranch].contains(where: {
+                  // Transitions and matched geometry effects animate the switch between branches,
+                  // which would no longer happen with a single view
+                  $0.isComment || [.identifier("transition"), .identifier("matchedGeometryEffect")].contains($0)
+              }),
               let condition = conditionalModifierCondition(ifIndex: ifIndex, startOfBody: branches[0].startOfBranch),
               let first = singleExpression(inBranch: branches[0]),
               let second = singleExpression(inBranch: branches[1])
