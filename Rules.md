@@ -146,6 +146,7 @@
 * [propertyTypes](#propertyTypes)
 * [redundantExtendedLifetime](#redundantExtendedLifetime)
 * [redundantSendable](#redundantSendable)
+* [redundantSwiftUIFrameAlignment](#redundantSwiftUIFrameAlignment)
 * [singlePropertyPerLine](#singlePropertyPerLine)
 * [sortSwitchCases](#sortSwitchCases)
 * [testSuiteAccessControl](#testSuiteAccessControl)
@@ -3096,6 +3097,24 @@ Remove redundant @Suite attribute with no arguments.
   struct SerializedTests {
       @Test func feature() { ... }
   }
+```
+
+</details>
+<br/>
+
+## redundantSwiftUIFrameAlignment
+
+Remove redundant `alignment: .center` argument from SwiftUI `frame` modifiers.
+
+<details>
+<summary>Examples</summary>
+
+```diff
+- Text("Hello").frame(width: 100, alignment: .center)
++ Text("Hello").frame(width: 100)
+
+- Color.red.frame(maxWidth: .infinity, alignment: .center)
++ Color.red.frame(maxWidth: .infinity)
 ```
 
 </details>

@@ -107,6 +107,7 @@ let ruleRegistry: [String: FormatRule] = [
     "redundantSendable": .redundantSendable,
     "redundantStaticSelf": .redundantStaticSelf,
     "redundantSwiftTestingSuite": .redundantSwiftTestingSuite,
+    "redundantSwiftUIFrameAlignment": .redundantSwiftUIFrameAlignment,
     "redundantSwiftUIGroup": .redundantSwiftUIGroup,
     "redundantThrows": .redundantThrows,
     "redundantType": .redundantType,
