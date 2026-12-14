@@ -139,6 +139,7 @@
 * [preferFlatMap](#preferFlatMap)
 * [preferLazyMap](#preferLazyMap)
 * [preferMinOverSorted](#preferMinOverSorted)
+* [preferPreviewMacro](#preferPreviewMacro)
 * [preferStructSwiftTestingSuites](#preferStructSwiftTestingSuites)
 * [preferSwiftStringAPI](#preferSwiftStringAPI)
 * [preferSwiftTesting](#preferSwiftTesting)
@@ -2162,6 +2163,28 @@ Prefer `min()` over `sorted().first`.
 
 - let earliest = events.sorted(by: { $0.date < $1.date }).first
 + let earliest = events.min(by: { $0.date < $1.date })
+```
+
+</details>
+<br/>
+
+## preferPreviewMacro
+
+Replace SwiftUI `PreviewProvider` types with the `#Preview` macro.
+
+<details>
+<summary>Examples</summary>
+
+```diff
+- struct ProfileView_Previews: PreviewProvider {
+-     static var previews: some View {
+-         ProfileView(user: .mock)
+-             .previewDisplayName("Logged in")
+-     }
+- }
++ #Preview("Logged in") {
++     ProfileView(user: .mock)
++ }
 ```
 
 </details>
