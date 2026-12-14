@@ -41,6 +41,7 @@ let ruleRegistry: [String: FormatRule] = [
     "extensionAttributes": .extensionAttributes,
     "fileHeader": .fileHeader,
     "fileMacro": .fileMacro,
+    "flattenNestedStacks": .flattenNestedStacks,
     "genericExtensions": .genericExtensions,
     "headerFileName": .headerFileName,
     "hoistAwait": .hoistAwait,
