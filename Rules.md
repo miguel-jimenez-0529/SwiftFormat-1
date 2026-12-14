@@ -144,6 +144,7 @@
 * [preferSwiftTesting](#preferSwiftTesting)
 * [privateSwiftUIDynamicProperties](#privateSwiftUIDynamicProperties)
 * [propertyTypes](#propertyTypes)
+* [redundantAnyView](#redundantAnyView)
 * [redundantExtendedLifetime](#redundantExtendedLifetime)
 * [redundantSendable](#redundantSendable)
 * [singlePropertyPerLine](#singlePropertyPerLine)
@@ -2354,6 +2355,30 @@ Option | Description
       func method() {
 -         let view: UIView = UIView()
 +         let view = UIView()
+      }
+  }
+```
+
+</details>
+<br/>
+
+## redundantAnyView
+
+Remove redundant AnyView type erasure from views in a SwiftUI view builder.
+
+<details>
+<summary>Examples</summary>
+
+```diff
+  struct MyView: View {
+      var body: some View {
+          if isLoading {
+-             AnyView(ProgressView())
++             ProgressView()
+          } else {
+-             AnyView(ContentView())
++             ContentView()
+          }
       }
   }
 ```
