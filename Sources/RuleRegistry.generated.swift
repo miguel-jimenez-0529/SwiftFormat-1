@@ -79,6 +79,7 @@ let ruleRegistry: [String: FormatRule] = [
     "privateStateVariables": .privateStateVariables,
     "privateSwiftUIDynamicProperties": .privateSwiftUIDynamicProperties,
     "propertyTypes": .propertyTypes,
+    "redundantAnyView": .redundantAnyView,
     "redundantAsync": .redundantAsync,
     "redundantBackticks": .redundantBackticks,
     "redundantBreak": .redundantBreak,
